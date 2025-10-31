@@ -1,0 +1,66 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: rgb(31, 31, 31);
+}
+
+.board{
+    width: 81%;
+    height: 510px;
+    padding: 25px;
+    margin: auto;
+    border: solid 1px rgb(0, 0, 0);
+    background-color: rgb(46, 46, 46);
+    position: relative;
+    overflow: hidden;
+}
+
+.game_board{
+    border: solid 1px rgb(0, 204, 255);
+    width: 80vw;
+    height: 500px;
+    margin: auto;
+    background-color: rgb(82, 238, 238);
+    position: relative;
+}
+
+.mario{
+    width: 150px;
+    position: absolute;
+    bottom: -25px;
+}
+
+.pipe{
+    width: 80px;
+    position: absolute;
+    bottom: -25px;  
+    animation: pipe_animation 2s infinite;
+}
+
+.jump{
+    animation: jump 500ms ease-out;
+}
+
+@keyframes pipe_animation{
+    from{
+        left: 100%;
+    } to{
+        left: -187px;
+    }
+}
+
+@keyframes jump{
+    0%{
+        bottom: -25px;
+    }40%{
+        bottom: 165px;
+    }50%{
+        bottom: 172px;
+    }60%{
+        bottom: 165px;
+    }100%{
+        bottom: -25px;
+    }
+}
