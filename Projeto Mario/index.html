@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +7,23 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    
+    </div>
     <div class="board">
         <div class="game_board">
+            <div class="back_board">
+                <img src="images/clouds.png" alt="" class="clouds">
+                <img src="images/pipe.png" alt="" class="pipe">
+            </div>
             <img src="images/mario.gif" alt="" class="mario">
-            <img src="images/pipe.png" alt="" class="pipe">
         </div>
     </div>
-    
+
+    <p class="pontos">0</p>
+    <button class="reiniciar" onclick="restart()">
+        Recomeçar
+    </button>
+
     <script src="script.js"></script>
 </body>
 
