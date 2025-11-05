@@ -5,24 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MARIO P#%$#@</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
 </head>
 <body>
-    
-    </div>
-    <div class="board">
-        <div class="game_board">
-            <div class="back_board">
-                <img src="images/clouds.png" alt="" class="clouds">
-                <img src="images/pipe.png" alt="" class="pipe">
+    <div class="decoration_y"></div>
+    <div class="decoration_x">
+        <div class="board">
+            <div class="game_board">
+                <div class="back_board">
+                    <img src="images/clouds.png" alt="" class="clouds">
+                    <img src="images/pipe.png" alt="" class="pipe">
+                </div>
+                <img src="images/mario.gif" alt="" class="mario">
             </div>
-            <img src="images/mario.gif" alt="" class="mario">
         </div>
     </div>
+    
+    <p class="name"> <strong> Game Boy </strong> Color</p>
 
     <p class="pontos">0</p>
-    <button class="reiniciar" onclick="restart()">
-        Recomeçar
-    </button>
+
+    <div class="restart">
+        <label for="">Recomeçar</label>
+    <input type="button" value="" onclick="restart()">
+    </div>
+
+    
+    <div class="start">
+        <label for="">Começar</label>
+    <input type="button" value="" onclick="start()">
+    </div>
+    
 
     <script src="script.js"></script>
 </body>

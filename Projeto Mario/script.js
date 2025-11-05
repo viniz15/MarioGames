@@ -3,6 +3,7 @@ const pipe = document.querySelector(".pipe")
 const clouds = document.querySelector(".clouds")
 var placar = document.querySelector(".pontos")
 var pontuação = 0
+var pontosMaximos = pontuação
 const musica = new Audio('mario.mp3')
 musica.volume = 0.2
 var loop
@@ -13,7 +14,6 @@ const jump = () =>  {
     if (!mario.src.includes('game-over.png') ) {
         mario.src = 'images/mario_jump.png'
     }
-    pontos()
     
     setTimeout (()=>{
         mario.classList.remove('jump')
@@ -28,16 +28,28 @@ document.addEventListener('keydown', jump)
 function startGame() {
     //tocar musica (navegador não permite auto play)
     musica.play()
+
     
+    let loopPoint = setInterval(() => {
+        function pontos() {
+            placar.innerHTML=`${pontuação += 1}`
+        }
+        pontos()
+    }, 100);
+
     loop = setInterval(() => {
         const pipePosition = +getComputedStyle(pipe).left.replace('px',"")
         const marioPosition = +getComputedStyle(mario).bottom.replace('px',"")
         const cloudsPosition = getComputedStyle(clouds).left
         
+        
         // detectar colisão
-        if (pipePosition <= 120 &&pipePosition > 0 && marioPosition < 100 ) {
+        if (pipePosition <= 120 &&pipePosition > -10 && marioPosition < 100 ) {
             musica.pause()
             musica.currentTime = 0
+
+            clearInterval(loopPoint)
+
             pipe.style.animation = 'none'
             clouds.style.animation = 'none'
             mario.classList.add('game-over')
@@ -50,7 +62,11 @@ function startGame() {
             mario.src = 'images/game-over.png'
             mario.style.width = '80px'
             mario.style.marginLeft = '5vw'
-    
+
+            if (pontosMaximos < pontuação) {
+                pontosMaximos = pontuação
+            }
+            
             clearInterval(loop)
         }
     }, 10);
@@ -73,10 +89,8 @@ function restart() {
     mario.style.marginLeft = '0'
     mario.classList.remove('game-over')
 
+
     startGame()
 }
 
-function pontos() {
-    placar.innerHTML=`${pontuação += 1}`
-}
 startGame()

@@ -3,10 +3,22 @@
     padding: 0;
 }
 body{
-    background-color: rgb(31, 31, 31);
+    background-color: #a9a9a9;
+    font-family: "Stack Sans Notch", sans-serif;
 }
 
 /* BORDAS */
+
+
+.decoration_x{
+    width: 95vw;
+    padding: 2vh;
+    border-radius:7px;
+    border-bottom-right-radius: 75px;
+    margin: 0 auto;
+    background-color: #7c7c7c;
+    margin-top: 1%;
+}
 .back_board{
     width: 80vw;
     height: 60vh;
@@ -14,14 +26,14 @@ body{
     overflow: hidden;
 }
 .board{
-    width: 81%;
+    width: 81vw;
     height: 62vh;
     padding: 25px;
-    margin: auto;
-    border: solid 1px rgb(0, 0, 0);
-    background-color: rgb(46, 46, 46);
+    margin: 0 auto;
+    background: radial-gradient(circle at 50%,#60f3f3,#464e4e);
+    background: grad;
     position: relative;
-    overflow: hidden;
+    padding-top: 15px;
 }
 .game_board{
     border-bottom: solid 15px green;
@@ -57,12 +69,13 @@ body{
 
 .game-over{
     animation: game_over 1s ease-out;
-    bottom: -250px;
+    bottom: -350px;
+    z-index: 1;
 }
 
 @keyframes pipe_animation{
     from{
-        right: 0;
+        right: -2%;
     } to{
         right: 110%;
     }
@@ -95,7 +108,7 @@ body{
         width: 120px;
     }
     100%{
-        bottom: -250px;
+        bottom: -350px;
         width: 120px;
     }
 }
@@ -109,7 +122,55 @@ body{
 }
 
 /* FORA DE TELA */
+.name{
+    color: rgb(64, 64, 247);
+    font-size: 35px;
+    position: absolute;
+    left: 10%;
+}
+
 .pontos{
     color: white;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    position: absolute;
+    left: 10%;
+    top: 6.5%;
+    background-color:rgb(46, 46, 46);
+    padding: 5px;
+}
+
+.restart{
+    position: absolute;
+    right: 20%;
+    width: 90px;
+    margin-top: 2%;
+    height: auto;
+    text-align: center;
+}
+
+.restart label{
+    color: rgb(75, 75, 75);
+}
+.restart input{
+    width: 62px;
+    height: 62px;
+    border-radius: 30px;
+    background-color: rgb(255, 0, 85);
+}
+
+.start{
+    position: absolute;
+    right: 27%;
+    width: 90px;
+    margin-top: 5%;
+    height: auto;
+    text-align: center;
+}
+.start label{
+    color: rgb(75, 75, 75);
+}
+.start input{
+    width: 62px;
+    height: 62px;
+    border-radius: 30px;
+    background-color: rgb(255, 0, 85);
 }
